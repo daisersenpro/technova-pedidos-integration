@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'cl.duoc.isi.abu'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Jakarta Messaging 3.1 and compatibility
+    implementation 'jakarta.jms:jakarta.jms-api:3.1.0'
+    implementation 'javax.jms:javax.jms-api:2.0.1'
+    implementation 'org.apache.activemq:artemis-jms-client:2.31.2'
+    implementation 'org.apache.activemq:artemis-jakarta-client:2.31.2'
+    
+    // JSON processing
+    implementation 'com.google.code.gson:gson:2.10.1'
+    
+    // XML processing (JAXB)
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.0'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.3'
+    implementation 'jakarta.activation:jakarta.activation-api:2.1.2'
+    
+    // SOAP (Apache CXF)
+    implementation 'org.apache.cxf:cxf-rt-frontend-jaxws:4.0.3'
+    implementation 'org.apache.cxf:cxf-rt-transports-http:4.0.3'
+    
+    // HTTP Client para Marketplace
+    implementation 'org.apache.httpcomponents.client5:httpclient5:5.2.1'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+application {
+    mainClass = 'cl.duoc.isi.abu.Main'
+}
